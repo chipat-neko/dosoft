@@ -295,11 +295,7 @@ class OrganizerGUI:
 
         rep = messagebox.askyesno(self.app.i18n.t("dialog_tutorial_title", "Tutoriel Vidéo"),self.app.i18n.t("dialog_tutorial_text", "Voulez-vous ouvrir la vidéo de présentation sur YouTube dans votre navigateur web ?"),self.app.i18n.t("button_yes", "Oui"),self.app.i18n.t("button_no", "Non"))
         if rep:
-            webbrowser.open("")
-
-    def toggle_from_tray(self, icon, item):
-        """ Demande à l'interface de s'afficher ou de se cacher proprement """
-        self.gui.root.after(0, self.gui.toggle_visibility)
+            webbrowser.open("https://dosoft.fr")
 
     def show_temporary_message(self, text, color="#2ecc71"):
         self.lbl_feedback.configure(text=text, text_color=color)

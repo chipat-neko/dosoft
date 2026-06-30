@@ -1,7 +1,16 @@
-setup_dosoft.iss
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Configuration locale (générée à l'exécution)
 settings.json
-build_dosoft.cmd
-__pychache__
-build
-dist
-main.spec
+
+# Artefacts de build PyInstaller
+build/
+dist/
+*.spec
+
+# Installateurs / binaires (à publier via GitHub Releases)
+installer_output/
+*.exe
