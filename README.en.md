@@ -1,5 +1,7 @@
 # README
 
+I am not the owner of this repository; the real repository is located at this address --> https://github.com/LuframeCode/dosoft <--
+
 This repository contains the source code for the tool available at https://dosoft.fr.
 
 ## Description
