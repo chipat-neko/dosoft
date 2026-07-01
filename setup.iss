@@ -1,7 +1,7 @@
 ; ============================================================
 ;  DOSOFT - Script Inno Setup
 ;  Prerequis : Inno Setup 6+ (https://jrsoftware.org/isinfo.php)
-;  A lancer APRES la compilation Nuitka (build_dosoft.cmd)
+;  A lancer APRES la compilation PyInstaller (build.cmd -> dist\Dosoft.exe)
 ; ============================================================
 
 #define AppName      "Dosoft"
@@ -9,12 +9,18 @@
 #define AppExeName   "Dosoft.exe"
 #define SourceDir    "dist"
 #define VersionFile  "version.json"
-#define VersionRaw   FileRead(VersionFile)
-#define VersionKey   "\"version\": \""
+; Lecture complète de version.json (FileRead lit ligne par ligne -> on concatène tout)
+#define FileHandle   FileOpen(VersionFile)
+#define VersionRaw   ""
+#for {0; FileHandle && !FileEof(FileHandle); 0} VersionRaw = VersionRaw + FileRead(FileHandle)
+#if FileHandle
+  #expr FileClose(FileHandle)
+#endif
+#define VersionKey   """version"": """
 #define VersionStart Pos(VersionKey, VersionRaw)
 #if VersionStart > 0
   #define VersionTail Copy(VersionRaw, VersionStart + Len(VersionKey), 255)
-  #define AppVersion Copy(VersionTail, 1, Pos("\"", VersionTail) - 1)
+  #define AppVersion Copy(VersionTail, 1, Pos("""", VersionTail) - 1)
 #else
   #define AppVersion "0.0.0"
 #endif
@@ -137,7 +143,7 @@ begin
   if (CurStep = ssInstall) then begin
     // 1. On sauvegarde le fichier existant AVANT de désinstaller l'ancienne version
     if FileExists(SettingsPath) then begin
-      FileCopy(SettingsPath, BackupPath, False);
+      CopyFile(SettingsPath, BackupPath, False);
     end;
 
     if (IsUpgrade()) then
@@ -147,7 +153,7 @@ begin
   if (CurStep = ssPostInstall) then begin
     // 2. On restaure le fichier dans le dossier tout neuf
     if FileExists(BackupPath) then begin
-      FileCopy(BackupPath, SettingsPath, False);
+      CopyFile(BackupPath, SettingsPath, False);
     end;
 
     // Après installation : exclusion Windows Defender pour éviter faux positifs
