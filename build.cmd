@@ -50,7 +50,9 @@ python -m PyInstaller ^
     --hidden-import=win32gui ^
     --hidden-import=win32process ^
     --hidden-import=keyboard ^
+    --hidden-import=pythoncom ^
     --collect-all=customtkinter ^
+    --collect-all=winrt ^
     "%MAIN_FILE%"
 
 if %ERRORLEVEL% NEQ 0 (
