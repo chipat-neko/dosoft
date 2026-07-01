@@ -1,5 +1,7 @@
 # README
 
+Não sou o proprietário deste repositório; o repositório original encontra-se neste endereço --> https://github.com/LuframeCode/dosoft <--
+
 Este repositório contém o código-fonte da ferramenta disponível em https://dosoft.fr.
 
 ## Descrição
