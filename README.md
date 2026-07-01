@@ -1,4 +1,5 @@
 # README
+JE NE SUIS PAS LE PROPRIETAIRE DE CE DEPOT LE VRAIS DEPOT CE TROUVE 0 CETTE ADRESSE --> https://github.com/LuframeCode/dosoft <--
 
 Ce dépôt contient le code source de l'outil disponible sur https://dosoft.fr.
 
